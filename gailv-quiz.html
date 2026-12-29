@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>概率论与数理统计 · 选择/填空刷题</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f0f4f8; color: #22303f; line-height: 1.7;
+    padding-bottom: 90px;
+  }
+  header {
+    background: linear-gradient(135deg, #2b4c7e, #3d6db5);
+    color: #fff; padding: 18px 16px 14px;
+    text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  }
+  header h1 { font-size: 20px; letter-spacing: 1px; }
+  header p { font-size: 12.5px; opacity: .85; margin-top: 4px; }
+  #stats {
+    display: flex; justify-content: center; gap: 26px;
+    background: #fff; border-bottom: 1px solid #e3e9f0;
+    padding: 10px 8px; font-size: 13.5px; flex-wrap: wrap;
+  }
+  #stats b { font-size: 16px; }
+  .ok { color: #1e9e5a; } .no { color: #d64545; }
+  #toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 12px 14px;
+  }
+  #toolbar select, #toolbar label {
+    font-size: 13.5px; padding: 6px 10px; border-radius: 8px;
+    border: 1px solid #ccd7e3; background: #fff; cursor: pointer;
+  }
+  .btn {
+    font-size: 13.5px; padding: 7px 14px; border-radius: 8px;
+    border: 1px solid #ccd7e3; background: #fff; cursor: pointer;
+  }
+  .btn:hover { background: #eef4fb; }
+  .btn.primary { background: #2b4c7e; color: #fff; border-color: #2b4c7e; }
+  #wrap { max-width: 760px; margin: 0 auto; padding: 6px 14px; }
+  .card {
+    background: #fff; border-radius: 14px; padding: 20px 18px;
+    box-shadow: 0 2px 10px rgba(30,52,84,.08);
+    margin-top: 10px;
+  }
+  .qmeta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .badge {
+    font-size: 12px; padding: 3px 10px; border-radius: 20px;
+    color: #fff; background: #3d6db5;
+  }
+  .badge.fill { background: #7a5fb0; }
+  .badge.judge { background: #2e8b6c; }
+  .qtext { font-size: 16px; margin-bottom: 6px; }
+  table.mini { border-collapse: collapse; margin: 8px 0 4px; font-size: 14px; }
+  table.mini td, table.mini th { border: 1px solid #c9d5e2; padding: 4px 12px; text-align: center; }
+  .opts { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: block; width: 100%; text-align: left;
+    font-size: 15px; padding: 11px 14px; border-radius: 10px;
+    border: 1.5px solid #d4dee9; background: #fbfdff; cursor: pointer;
+    font-family: inherit; transition: all .12s;
+  }
+  .opt:hover { border-color: #3d6db5; background: #f2f7ff; }
+  .opt.sel { border-color: #3d6db5; background: #e9f1ff; }
+  .opt.right { border-color: #1e9e5a; background: #e6f7ee; color: #145c36; }
+  .opt.wrong { border-color: #d64545; background: #fdeaea; color: #8f2323; }
+  .opt:disabled { cursor: default; }
+  .fillrow { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  #finput {
+    flex: 1; min-width: 200px; font-size: 15px; padding: 10px 12px;
+    border-radius: 10px; border: 1.5px solid #d4dee9;
+  }
+  .note {
+    margin-top: 14px; font-size: 13.5px; color: #44586e;
+    background: #f4f8fc; border-left: 4px solid #3d6db5;
+    padding: 10px 12px; border-radius: 6px; display: none;
+  }
+  .feedback { margin-top: 12px; font-size: 14.5px; font-weight: 600; display: none; }
+  .feedback.r { color: #1e9e5a; } .feedback.w { color: #d64545; }
+  #nav {
+    display: flex; justify-content: space-between; gap: 10px;
+    margin-top: 14px; padding: 0 14px; max-width: 760px; margin-left: auto; margin-right: auto;
+  }
+  #nav .btn { flex: 1; font-size: 15px; padding: 11px 0; }
+  #progress { text-align: center; font-size: 13px; color: #5b6f84; margin-top: 10px; }
+  footer { text-align: center; font-size: 12px; color: #8ca0b5; margin-top: 22px; padding: 0 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>概率论与数理统计 · 刷题复习</h1>
+  <p>选择 / 填空 / 判断题 · 点击即判分 · 错题自动记录（保存在本机浏览器）</p>
+</header>
+
+<div id="stats">
+  <span>已答 <b id="st-done">0</b></span>
+  <span>正确 <b class="ok" id="st-ok">0</b></span>
+  <span>错误 <b class="no" id="st-no">0</b></span>
+  <span>正确率 <b id="st-rate">—</b></span>
+</div>
+
+<div id="toolbar">
+  <select id="sel-ch">
+    <option value="all">全部章节</option>
+    <option value="第一章">第一章 随机事件及其概率</option>
+    <option value="第二章">第二章 随机变量及其分布</option>
+    <option value="第三章">第三章 多维随机变量及其分布</option>
+    <option value="第四章">第四章 随机变量的数字特征</option>
+    <option value="第五章">第五章 数理统计的基础知识</option>
+    <option value="第六章">第六章 参数估计</option>
+  </select>
+  <select id="sel-type">
+    <option value="all">全部题型</option>
+    <option value="choice">选择题</option>
+    <option value="fill">填空题</option>
+    <option value="judge">判断题</option>
+  </select>
+  <select id="sel-mode">
+    <option value="all">全部题目</option>
+    <option value="todo">未做过的</option>
+    <option value="wrong">错题本</option>
+  </select>
+  <button id="btn-shuffle" class="btn">随机顺序</button>
+  <button id="btn-skip" class="btn">标记为不会/跳过</button>
+  <button id="btn-reset" class="btn">清空记录</button>
+</div>
+
+<div id="wrap">
+  <div class="card">
+    <div class="qmeta">
+      <span class="badge" id="badge-ch">第一章</span>
+      <span class="badge fill" id="badge-type">填空题</span>
+      <span id="q-index" style="font-size:12.5px;color:#5b6f84;"></span>
+    </div>
+    <div class="qtext" id="qtext"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fillrow" id="fillrow" style="display:none;">
+      <input id="finput" placeholder="输入答案（如 1/2、0.5、自由度）" autocomplete="off">
+      <button class="btn primary" id="btn-submit">提交</button>
+    </div>
+    <div class="feedback" id="feedback"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div id="nav">
+    <button class="btn" id="btn-prev">◀ 上一题</button>
+    <button class="btn primary" id="btn-next">下一题 ▶</button>
+  </div>
+  <div id="progress"></div>
+</div>
+<footer>数据按「概率数论复习_选择填空判断整理.docx」（本人核对版）整理 · 共 <span id="total-count"></span> 题（选择＋填空＋判断）</footer>
+
+<script>
+"use strict";
+/* ---------------- 题库（答案以本人核对版为准） ---------------- */
+var QUESTIONS = [
+/* ===== 第一章 ===== */
+{n:1,ch:"第一章",type:"fill",q:"从 1，2，3，4，5，6 这 6 个数字中随机取 1 个，取到偶数的概率是＿＿＿＿。",ans:["1/2","0.5"],note:"偶数有 2、4、6 三个，3/6 = 1/2。"},
+{n:2,ch:"第一章",type:"fill",q:"设 A、B 是两个事件，P(A)=0.7，P(AB)=0.3，则 P(A−B)=＿＿＿＿。",ans:["0.4","2/5"],note:"P(A−B)=P(A)−P(AB)=0.7−0.3=0.4。"},
+{n:3,ch:"第一章",type:"fill",q:"袋中有 3 个红球 2 个白球，从中随机摸出 2 个球，摸到至少 1 个白球的概率是＿＿＿＿。",ans:["7/10","0.7"],note:"1 − C(3,2)/C(5,2) = 1 − 3/10 = 7/10。"},
+{n:4,ch:"第一章",type:"fill",q:"已知 P(A)=1/4，P(B|A)=1/3，P(A|B)=1/2，求 P(A∪B)=＿＿＿＿。",ans:["1/3","0.3333"],note:"P(AB)=P(A)·P(B|A)=1/12；P(B)=P(AB)/P(A|B)=1/6；P(A∪B)=1/4+1/6−1/12=1/3。"},
+{n:5,ch:"第一章",type:"fill",q:"若事件 A 与 B 相互独立，且 P(A)=0.7，P(A−B)=0.2，则 P(AB)=＿＿＿＿。",ans:["7/15","0.4667"],note:"核对版答案：7/15（≈0.4667）。"},
+{n:6,ch:"第一章",type:"choice",q:"事件“A 和 B 至少有一个发生”，则下列表示不正确的是（　）。",opts:["A. AB̄∪ĀB∪AB","B. A∪B","C. (AB)̄（AB 上划两条横杠）","D. Ā∪B̄"],ans:"C",note:"(AB)̄=Ā∪B̄，表示“至少有一个不发生”，不能表示“至少有一个发生”。"},
+{n:7,ch:"第一章",type:"choice",q:"甲、乙两人射击，甲击中的概率为 0.8，乙击中的概率为 0.7，两人同时射击，并假定中靶与否是独立的，则两人都中靶的概率为（　）。",opts:["A. 0.7","B. 0.8","C. 0.56","D. 0.75"],ans:"C",note:"0.8×0.7=0.56。"},
+{n:8,ch:"第一章",type:"choice",q:"设 P(A)=1，则有（　）。",opts:["A. A 是必然事件","B. P(B|A)=0","C. A⊂B","D. P(A−B)=0"],ans:"D",note:"答案 D：P(A−B)=0。"},
+{n:9,ch:"第一章",type:"choice",q:"一架飞机起飞后失联，它等可能地坠毁在三个区域内，由于地形的限制，坠毁飞机黑匣子在每个区域被发现的概率分别为 0.4、0.5、0.6，则该飞机黑匣子被发现的概率为（　）。",opts:["A. 0.8","B. 0.4","C. 0.5","D. 0.6"],ans:"C",note:"(0.4+0.5+0.6)/3 = 0.5。"},
+
+{n:10,ch:"第一章",type:"judge",q:"事件 A、B、C 中至少有一个发生可表示为 A∪B∪C。",ans:"T"},
+{n:11,ch:"第一章",type:"judge",q:"互斥事件一定是对立事件。",ans:"T",note:"（核对版答案：正确）"},
+{n:12,ch:"第一章",type:"judge",q:"不可能事件的概率为 0。",ans:"T"},
+{n:13,ch:"第一章",type:"judge",q:"若 P(A)=0.5，P(B)=0.5，则 P(A∪B)=1。",ans:"F",note:"仅在 A、B 互斥时成立，一般不一定。"},
+{n:14,ch:"第一章",type:"judge",q:"古典概型要求所有基本事件的发生都是等可能的。",ans:"T"},
+{n:15,ch:"第一章",type:"judge",q:"几何概型中，事件的概率与区域的形状无关，只与区域的度量有关。",ans:"T"},
+{n:16,ch:"第一章",type:"judge",q:"P(A)+P(Ā)=1。",ans:"T"},
+{n:17,ch:"第一章",type:"judge",q:"若 P(A|B)=P(A)，则事件 A 与 B 互斥。",ans:"F",note:"P(A|B)=P(A) 是独立的等价条件，不是互斥。"},
+{n:18,ch:"第一章",type:"judge",q:"若事件 A、B 相互独立，则事件 Ā、B̄ 也相互独立。",ans:"T"},
+{n:19,ch:"第一章",type:"judge",q:"n 重伯努利试验中，每次试验的结果都是相互独立的。",ans:"T"},
+
+/* ===== 第二章 ===== */
+{n:1,ch:"第二章",type:"fill",q:"设离散型随机变量 X 的分布律为 P{X=0}=0.3，P{X=1}=0.5，P{X=2}=0.2，则 F(1.5)=＿＿＿＿。",ans:["0.8","4/5"],note:"F(1.5)=P{X≤1.5}=0.3+0.5=0.8。"},
+{n:2,ch:"第二章",type:"fill",q:"设随机变量 X 的分布律为 P{X=−1}=0.2，P{X=0}=0.3，P{X=1}=0.5，则 P{1≤X≤2}=＿＿＿＿。",ans:["1","1"],note:"核对版答案：1。"},
+{n:3,ch:"第二章",type:"fill",q:"设 F(x) 是随机变量 X 的分布函数，若 F(a)=0.2，F(b)=0.7（a&lt;b），则 P{a&lt;X≤b}=＿＿＿＿。",ans:["0.5","1/2"],note:"P{a&lt;X≤b}=F(b)−F(a)=0.7−0.2=0.5。"},
+{n:4,ch:"第二章",type:"fill",q:"设 X~U(1,5)，则 P{2&lt;X&lt;4}=＿＿＿＿。",ans:["1/2","0.5"],note:"(4−2)/(5−1) = 1/2。"},
+{n:5,ch:"第二章",type:"fill",q:"设连续型随机变量 X 的概率密度函数为 f(x)={cx，0&lt;x&lt;2；0，其他}，则常数 c=＿＿＿＿。",ans:["1/2","0.5"],note:"∫₀²cx·dx=2c=1，c=1/2。"},
+{n:6,ch:"第二章",type:"choice",q:"设 F(x) 是随机变量 X 的分布函数，则下列哪项不成立（　）。",opts:["A. 0≤F(x)≤1","B. F(x) 单调不减","C. F(x) 左连续","D. lim(x→−∞)F(x)=0"],ans:"C",note:"分布函数应右连续而非左连续，故 C 不成立。"},
+{n:7,ch:"第二章",type:"choice",q:"设离散型随机变量 X 的分布律为 P{X=1}=0.2，P{X=2}=0.5，P{X=3}=0.3，则 F(2.5) 的值为（　）。",opts:["A. 0.2","B. 0.5","C. 0.7","D. 0.3"],ans:"C",note:"F(2.5)=0.2+0.5=0.7。"},
+{n:8,ch:"第二章",type:"choice",q:"设 X~U(0,5)，则 P{1&lt;X&lt;3} 的值为（　）。",opts:["A. 0.2","B. 0.4","C. 0.6","D. 0.8"],ans:"B",note:"(3−1)/5 = 0.4。"},
+{n:9,ch:"第二章",type:"choice",q:"已知随机变量 X 的分布律如右表，则 c=（　）。",tbl:[["X","−1","0","1","2"],["P","1/(2c)","3/(4c)","5/(8c)","1/(8c)"]],opts:["A. 1","B. 2","C. 3","D. 4"],ans:"B",note:"Σp = (4+6+5+1)/(8c) = 2/c = 1，c=2。"},
+{n:10,ch:"第二章",type:"choice",q:"设离散型随机变量 X 的分布律为 P{X=−1}=0.2，P{X=0}=0.4，P{X=1}=0.4，令 Y=X²，则 P{Y=1} 的值为（　）。",opts:["A. 0.3","B. 0.4","C. 0.6","D. 0.7"],ans:"C",note:"Y=1 当 X=±1：0.2+0.4=0.6。"},
+
+{n:11,ch:"第二章",type:"judge",q:"随机变量是从样本空间到实数集的映射，且需满足可测性条件。",ans:"T"},
+{n:12,ch:"第二章",type:"judge",q:"随机变量按其取值方式不同，分为离散型随机变量与连续型随机变量。",ans:"T",note:"（核对版答案：正确）"},
+{n:13,ch:"第二章",type:"judge",q:"离散型随机变量的分布函数是阶梯函数，在每个可能取值点处连续。",ans:"F",note:"阶梯函数在取值点处不连续（右连续）。"},
+{n:14,ch:"第二章",type:"judge",q:"连续型随机变量取任意特定值的概率为 0。",ans:"T"},
+{n:15,ch:"第二章",type:"judge",q:"指数分布具有无记忆性，即 P{X>s+t|X>s}=P{X>t}。",ans:"T"},
+{n:16,ch:"第二章",type:"judge",q:"正态分布的密度函数在 x=0 处取得最大值。",ans:"F",note:"应在 x=μ 处取得最大值。"},
+{n:17,ch:"第二章",type:"judge",q:"随机变量的分布函数一定是严格单调递增的。",ans:"F"},
+{n:18,ch:"第二章",type:"judge",q:"正态分布的密度函数关于 x=μ 对称。",ans:"T"},
+{n:19,ch:"第二章",type:"judge",q:"若随机变量 X 服从正态分布，则 Y=aX+b（a≠0）也服从正态分布。",ans:"T"},
+{n:20,ch:"第二章",type:"judge",q:"若 X 是连续型随机变量，则 Y=g(X) 一定是连续型随机变量。",ans:"F",note:"g(X) 可能退化或离散，不一定是连续型。"},
+
+/* ===== 第三章 ===== */
+{n:1,ch:"第三章",type:"fill",q:"设离散型随机变量 X 和 Y 相互独立，若 P{X=2}=0.3，P{Y=−1}=0.4，则 P{X=2，Y=−1}=＿＿＿＿。",ans:["0.12","3/25"],note:"独立时 P(X=2,Y=−1)=0.3×0.4=0.12。"},
+{n:2,ch:"第三章",type:"fill",q:"设 X 和 Y 为独立离散型随机变量，若 P{X=k}=0.1（k=1,2,3），P{Y=2}=0.8，则 P{X=2|Y=2}=＿＿＿＿。",ans:["0.1","1/10"],note:"独立时 P{X=2|Y=2}=P{X=2}=0.1。"},
+{n:3,ch:"第三章",type:"fill",q:"二维连续型随机变量 (X,Y) 的联合密度函数为 f(x,y)={c，0≤x≤2，0≤y≤2；0，其他}，则 c=＿＿＿＿。",ans:["1/4","0.25"],note:"∫∫c dxdy = 4c = 1，c=1/4。"},
+{n:4,ch:"第三章",type:"fill",q:"二维连续型随机变量 (X,Y) 的联合密度函数为 f(x,y)={1/2，0≤x≤1，0≤y≤2；0，其他}，则 P{Y≤1}=＿＿＿＿。",ans:["1/2","0.5"],note:"Y 的边缘为 U(0,2)，P{Y≤1}=1/2。"},
+{n:5,ch:"第三章",type:"fill",q:"若 (X,Y) 的概率密度为 f(x,y)={1，0&lt;x&lt;1，0&lt;y&lt;1；0，其他}，则 P{X≤1/2，Y≤1/2}=＿＿＿＿。",ans:["1/4","0.25"],note:"单位正方形上均匀分布：面积比 (1/2)·(1/2)=1/4。"},
+{n:6,ch:"第三章",type:"choice",q:"已知 f(x,y)={4xy，0&lt;x&lt;1，0&lt;y&lt;1；0，其他}，则 P{X+Y≤1}=（　）。",opts:["A. 1/6","B. 1/4","C. 1/3","D. 1/2"],ans:"A",note:"∫∫ 4xy dxdy（x+y≤1）= 1/6。"},
+{n:7,ch:"第三章",type:"choice",q:"已知 f(x,y)={x+y，0&lt;x&lt;1，0&lt;y&lt;1；0，其他}，则当 0&lt;x&lt;1，0&lt;y&lt;1 时，f<sub>Y</sub>(y)=（　）。",opts:["A. x+y","B. x+1/2","C. 1/2+y","D. 1/2"],ans:"C",note:"f_Y(y)=∫₀¹(x+y)dx = 1/2+y。"},
+{n:8,ch:"第三章",type:"choice",q:"设二维随机变量 (X,Y) 的联合分布律如右表，则 P{X=1|Y=0}=（　）。",tbl:[["X＼Y","0","1"],["0","0.2","0.3"],["1","0.3","0.2"]],opts:["A. 0.3","B. 0.5","C. 0.6","D. 0.4"],ans:"C",note:"P(Y=0)=0.5，P{X=1|Y=0}=0.3/0.5=0.6。"},
+{n:9,ch:"第三章",type:"choice",q:"设二维离散型随机变量 (X,Y) 的分布律如右表，则 P{0&lt;X&lt;2，1&lt;Y&lt;4}=（　）。",tbl:[["X＼Y","1","2","3"],["1","0.1","0.2","0.1"],["2","0.3","0.1","0.2"]],opts:["A. 0.2","B. 0.3","C. 0.4","D. 0.5"],ans:"B",note:"0&lt;X&lt;2 → X=1；1&lt;Y&lt;4 → Y=2,3；0.2+0.1=0.3。"},
+
+{n:10,ch:"第三章",type:"judge",q:"二维随机变量 (X,Y) 的联合分布函数具有有界性。",ans:"T"},
+{n:11,ch:"第三章",type:"judge",q:"二维离散型随机变量的分布律可以用联合分布律或公式形式表示。",ans:"T"},
+{n:12,ch:"第三章",type:"judge",q:"二维正态随机变量的两个边缘分布都是一维正态分布。",ans:"T"},
+{n:13,ch:"第三章",type:"judge",q:"已知联合分布可以唯一确定边缘分布。",ans:"T"},
+{n:14,ch:"第三章",type:"judge",q:"二维均匀分布的边缘分布仍是均匀分布。",ans:"F",note:"边缘一般为分段常数，不一定是均匀分布。"},
+{n:15,ch:"第三章",type:"judge",q:"若 (X,Y) 为二维离散型随机变量，则 X、Y 均为离散型随机变量。",ans:"T"},
+{n:16,ch:"第三章",type:"judge",q:"设 (X,Y) 的概率密度为 f(x,y)，则 f_X(x)=∫f(x,y)dy。",ans:"T"},
+{n:17,ch:"第三章",type:"judge",q:"设 (X,Y) 的概率密度为 f(x,y)，若 X、Y 相互独立，则 f(x,y)=f_X(x)·f_Y(y)。",ans:"T"},
+{n:18,ch:"第三章",type:"judge",q:"设 (X,Y) 为二维连续型随机变量，则 Z=g(X,Y) 一定是连续型随机变量。",ans:"F"},
+{n:19,ch:"第三章",type:"judge",q:"对于二维离散型随机变量 (X,Y)，其函数 Z=g(X,Y) 也一定是离散型随机变量。",ans:"T"},
+
+/* ===== 第四章 ===== */
+{n:1,ch:"第四章",type:"fill",q:"设随机变量 X、Y 相互独立，且 E(X)=2，E(Y)=3，则 E(XY+X−Y)=＿＿＿＿。",ans:["5"],note:"E(XY)=E(X)E(Y)=6；6+2−3=5。"},
+{n:2,ch:"第四章",type:"fill",q:"设 X 和 Y 为随机变量，满足 E(X)=−2，D(X)=4，则 E(2X²)=＿＿＿＿。",ans:["16"],note:"E(X²)=D(X)+E(X)²=4+4=8，E(2X²)=16。"},
+{n:3,ch:"第四章",type:"fill",q:"设 X~N(1,2)，Y~N(0,3)，且 X 和 Y 相互独立，则 D(X−Y)=＿＿＿＿。",ans:["5"],note:"D(X−Y)=D(X)+D(Y)=2+3=5。"},
+{n:4,ch:"第四章",type:"fill",q:"设随机变量 X 服从参数为 λ 的泊松分布，且 E[(X−1)(X−2)]=1，则 λ=＿＿＿＿。",ans:["1"],note:"E[(X−1)(X−2)]=λ²−2λ+2=1 → λ=1。"},
+{n:5,ch:"第四章",type:"fill",q:"设随机变量 X 的 E(X)=5，D(X)=2，则 P{|X−5|≥4} ≤ ＿＿＿＿。",ans:["1/8","0.125"],note:"切比雪夫：D/ε² = 2/16 = 1/8。"},
+{n:6,ch:"第四章",type:"choice",q:"已知随机变量 X~P(λ)（泊松分布），且 E(X)=3，则 λ=（　）。",opts:["A. 1","B. 2","C. 3","D. 1/3"],ans:"C",note:"泊松分布 E(X)=λ=3。"},
+{n:7,ch:"第四章",type:"choice",q:"已知随机变量 X~e(λ)（指数分布），且 E(X)=3，则 λ=（　）。",opts:["A. 1/9","B. 2","C. 3","D. 1/3"],ans:"D",note:"指数分布 E(X)=1/λ=3，λ=1/3。"},
+{n:8,ch:"第四章",type:"choice",q:"设连续型随机变量 X 的密度函数为 f(x)={1/4，0&lt;x&lt;4；0，其他}，则 X 的方差为（　）。",opts:["A. 1/3","B. 4/3","C. 2","D. 4"],ans:"B",note:"X~U(0,4)，D(X)=4²/12=4/3。"},
+{n:9,ch:"第四章",type:"choice",q:"若 ρ(X,Y)=0，则 X 和 Y（　）。",opts:["A. 相互独立","B. 不相关","C. 一定不独立","D. 线性相关"],ans:"B",note:"ρ=0 即不相关（但未必独立）。"},
+{n:10,ch:"第四章",type:"choice",q:"设 X 与 Y 为随机变量，满足 E(X)=E(Y)=1，cov(X,Y)=1，则 E(XY)=（　）。",opts:["A. 1","B. 0","C. 2","D. −1"],ans:"C",note:"E(XY)=cov(X,Y)+E(X)E(Y)=1+1=2。"},
+
+{n:11,ch:"第四章",type:"judge",q:"若 cov(X,Y)=0，则 X 和 Y 之间一定相互独立。",ans:"F",note:"不相关不等于独立。"},
+{n:12,ch:"第四章",type:"judge",q:"若两个随机变量的协方差为 0，则它们一定相互独立。",ans:"F",note:"不相关不等于独立。"},
+{n:13,ch:"第四章",type:"judge",q:"若随机变量 X 和 Y 相互独立，则 D(X−Y)=D(X)+D(Y)。",ans:"T"},
+{n:14,ch:"第四章",type:"judge",q:"若 E(XY)=E(X)·E(Y)，则随机变量 X 和 Y 相互独立。",ans:"F",note:"这只是不相关，未必独立。"},
+{n:15,ch:"第四章",type:"judge",q:"对于任意的随机变量 X 和 Y，都有 E(X+Y)=E(X)+E(Y)。",ans:"T",note:"期望对任意随机变量都可加。"},
+{n:16,ch:"第四章",type:"judge",q:"若 X 和 Y 不相关，则 X 和 Y 一定相互独立。",ans:"F"},
+{n:17,ch:"第四章",type:"judge",q:"随机变量 (X,Y) 的相关系数为 0，则说明 X、Y 相互独立。",ans:"F"},
+{n:18,ch:"第四章",type:"judge",q:"连续型随机变量的数学期望是 E(X)=∫f(x)dx。",ans:"F",note:"（该式缺乘 x；正确应为 E(X)=∫x·f(x)dx，按核对版答案为 ×）"},
+{n:19,ch:"第四章",type:"judge",q:"中心极限定理要求随机变量必须服从正态分布。",ans:"F",note:"中心极限定理不要求随机变量本身是正态的。"},
+{n:20,ch:"第四章",type:"judge",q:"相关系数为 1 表示两个随机变量完全正相关。",ans:"T"},
+
+/* ===== 第五章 ===== */
+{n:1,ch:"第五章",type:"fill",q:"总体中每一个可观察的研究对象或观察值称为＿＿＿＿。",ans:["个体"],note:"个体。"},
+{n:2,ch:"第五章",type:"fill",q:"样本中所含个体的个数称为样本的＿＿＿＿。",ans:["容量"],note:"容量。"},
+{n:3,ch:"第五章",type:"fill",q:"简单随机样本通常要求各样变量具有同分布性和＿＿＿＿。",ans:["独立性"],note:"同分布且相互独立。"},
+{n:4,ch:"第五章",type:"fill",q:"设 X₁,…,X&#8322; 是取自总体 X 的一个样本，已知总体的均值 E(X)=μ，方差 D(X)=4，则样本方差 S² 的期望为＿＿＿＿。",ans:["4"],note:"E(S²)=σ²=4。"},
+{n:5,ch:"第五章",type:"fill",q:"卡方分布、t 分布、F 分布中的参数通常称为＿＿＿＿。",ans:["自由度"],note:"自由度。"},
+{n:6,ch:"第五章",type:"fill",q:"若总体服从正态分布，则样本均值也服从＿＿＿＿分布。",ans:["正态","正态分布"],note:"正态分布。"},
+{n:7,ch:"第五章",type:"fill",q:"设 X~F(m,n)，则 1/X 服从＿＿＿＿。",ans:["F(n,m)","F(n,m)分布"],note:"F 分布倒数性质：1/X~F(n,m)。"},
+{n:8,ch:"第五章",type:"fill",q:"设 X~χ²(m)，Y~χ²(n)，且 X 与 Y 相互独立，则 X+Y~＿＿＿＿。",ans:["χ²(m+n)","卡方(m+n)","卡方分布(m+n)"],note:"卡方分布可加性：χ²(m+n)。"},
+
+{n:9,ch:"第五章",type:"choice",q:"数理统计中，根据样本信息对总体规律进行估计和判断，这类问题通常称为（　）。",opts:["A. 事件运算","B. 统计推断","C. 古典概型","D. 条件概率"],ans:"B",note:"统计推断。"},
+{n:10,ch:"第五章",type:"choice",q:"下列各项中，不属于统计量的是（　）。",opts:["A. 样本均值","B. 样本方差","C. 样本极差","D. 总体均值"],ans:"D",note:"统计量不含未知总体参数；总体均值是参数。"},
+{n:11,ch:"第五章",type:"choice",q:"若 X₁,X₂,…,X&#8322; 相互独立且均服从标准正态分布，则 X₁²+X₂²+…+X&#8322;² 服从（　）。",opts:["A. 自由度为 n 的卡方分布","B. 自由度为 n 的 t 分布","C. F 分布","D. 二项分布"],ans:"A",note:"标准正态的平方和服从 χ²(n)。"},
+{n:12,ch:"第五章",type:"choice",q:"设 X₁,X₂,…,X&#8322; 相互独立，且均服从 N(0,1)，则 Y=X₁²+X₂²+…+X&#8322;² 服从（　）。",opts:["A. χ²(n−1)","B. χ²(n)","C. N(0,1)","D. N(0,n)"],ans:"B",note:"χ²(n)。"},
+{n:13,ch:"第五章",type:"choice",q:"t 分布常用于（　）的统计推断问题。",opts:["A. 小样本且总体方差未知","B. 样本容量为 0","C. 总体没有均值","D. 只能用于离散总体"],ans:"A",note:"t 分布：小样本、总体方差未知。"},
+{n:14,ch:"第五章",type:"choice",q:"统计量的概率分布通常称为（　）。",opts:["A. 总体分布","B. 抽样分布","C. 经验分布","D. 条件分布"],ans:"B",note:"抽样分布。"},
+{n:15,ch:"第五章",type:"choice",q:"设总体 X~N(μ,1)，X₁,…,X&#8322; 是取自总体 X 的一个样本，X̄ 为该样本的样本均值，则（　）。",opts:["A. X̄~N(μ,1)","B. X̄~N(μ,1/n)","C. X̄~N(μ/n,1)","D. X̄~N(μ/n,1/n)"],ans:"B",note:"样本均值 X̄~N(μ, σ²/n)=N(μ, 1/n)。"},
+
+{n:16,ch:"第五章",type:"judge",q:"数理统计通常通过样本数据来推断总体的数量规律。",ans:"T"},
+{n:17,ch:"第五章",type:"judge",q:"样本容量越大，样本一定就等于总体。",ans:"F",note:"样本只是总体的一部分，容量再大也不等于总体。"},
+{n:18,ch:"第五章",type:"judge",q:"统计量是样本的函数，且不含未知总体参数。",ans:"T"},
+{n:19,ch:"第五章",type:"judge",q:"样本均值和样本方差都属于常见的样本统计量。",ans:"T"},
+{n:20,ch:"第五章",type:"judge",q:"总体是研究对象的全体，样本是总体中固定抽取的一部分个体。",ans:"F",note:"（核对版答案：错误，样本应随机抽取）"},
+{n:21,ch:"第五章",type:"judge",q:"经验分布函数是由样本观测值构造出来的。",ans:"T"},
+{n:22,ch:"第五章",type:"judge",q:"若 X~t(n)，则 X²~F(n,1)。",ans:"F",note:"应为 X²~F(1,n)，故该说法错误。"},
+{n:23,ch:"第五章",type:"judge",q:"卡方分布的取值可以为负数。",ans:"F"},
+{n:24,ch:"第五章",type:"judge",q:"t 分布的图形关于 0 对称。",ans:"T"},
+{n:25,ch:"第五章",type:"judge",q:"F 分布的取值范围为全体实数。",ans:"F"},
+{n:26,ch:"第五章",type:"judge",q:"抽样分布研究的是统计量的分布，而不是单个原始数据本身的分布。",ans:"T"},
+{n:27,ch:"第五章",type:"judge",q:"在正态总体下，样本均值的方差随样本容量增大而减小。",ans:"T",note:"D(X̄)=σ²/n，随 n 增大而减小。"},
+
+/* ===== 第六章 ===== */
+{n:1,ch:"第六章",type:"fill",q:"样本数据：160，170，150，170，160，则样本均值为＿＿＿＿。",ans:["162"],note:"(160+170+150+170+160)/5=162。"},
+{n:2,ch:"第六章",type:"fill",q:"样本均值的方差 D(X̄)=＿＿＿＿（用 σ²、n 表示）。",ans:["σ²/n","σ^2/n","σ2/n"],note:"D(X̄)=σ²/n。"},
+{n:3,ch:"第六章",type:"fill",q:"区间 [0,θ] 上的均匀分布，若样本均值 X̄=5，则参数 θ 的矩估计值为＿＿＿＿。",ans:["10"],note:"E(X)=θ/2，θ̂=2X̄=10。"},
+{n:4,ch:"第六章",type:"fill",q:"置信区间为 (4.71, 5.69)，则该区间的总长度为＿＿＿＿。",ans:["0.98","49/50"],note:"5.69−4.71=0.98。"},
+{n:5,ch:"第六章",type:"fill",q:"总体方差未知、小样本估计正态总体均值时，使用的临界分布是＿＿＿＿。",ans:["t分布","t 分布","t"],note:"t 分布（自由度 n−1）。"},
+{n:6,ch:"第六章",type:"fill",q:"设 X₁,X₂,X₃,X₄ 是取自总体 X 的一个样本，已知总体的均值 E(X)=μ，方差 D(X)=4，则样本方差 S² 的期望为＿＿＿＿。",ans:["4"],note:"E(S²)=σ²=4。"},
+{n:7,ch:"第六章",type:"choice",q:"设总体 X 服从 (0,2λ) 上的均匀分布（λ 未知），X₁,…,X&#8322; 为 X 的样本，则（　）。",opts:["A. X̄−λ/2 是一个统计量","B. X̄−E(X) 是一个统计量","C. X₁+X₂ 是一个统计量","D. D(X) 是一个统计量"],ans:"C",note:"统计量只能由样本观测值构成：A、B 含未知参数 λ，D 是总体参数。"},
+{n:8,ch:"第六章",type:"choice",q:"矩估计法的核心思想是利用样本矩估计对应（　）。",opts:["A. 样本参数","B. 总体矩","C. 样本方差","D. 总体方差"],ans:"B",note:"用样本矩估计总体矩。"},
+{n:9,ch:"第六章",type:"choice",q:"0-1 分布中未知参数的最大似然估计值为（　）。",opts:["A. 样本均值","B. 样本方差","C. 样本最大值","D. 样本最小值"],ans:"A",note:"p̂=X̄（样本均值）。"},
+{n:10,ch:"第六章",type:"choice",q:"对参数 θ 的一种区间估计及一组观察值来说，下列结论正确的是（　）。",opts:["A. 置信度越大，置信区间越长","B. 置信度越大，对参数取值范围的估计越准确","C. 置信度越大，置信区间越短","D. 置信度的大小与置信区间的长度无关"],ans:"A",note:"置信度越高，区间越宽。"},
+{n:11,ch:"第六章",type:"choice",q:"要提高参数区间估计的精度、缩小区间宽度，最直接有效的方法是（　）。",opts:["A. 减小置信水平","B. 增大样本容量","C. 更换估计方法","D. 改变总体分布"],ans:"B",note:"增大样本容量可缩小区间。"},
+{n:12,ch:"第六章",type:"judge",q:"点估计是用样本统计量的一个具体数值，直接估计总体未知参数。",ans:"T"},
+{n:13,ch:"第六章",type:"judge",q:"置信区间的置信水平越大，对应的置信区间宽度越窄。",ans:"F",note:"置信水平越高，区间越宽。"},
+{n:14,ch:"第六章",type:"judge",q:"设 X₁,…,Xₙ 是取自总体 X 的一个样本，总体 X 的均值 E(X)=μ，则样本均值 X̄ 是 μ 的有偏估计。",ans:"F",note:"X̄ 是 μ 的无偏估计，故“有偏”说法错误。"},
+{n:15,ch:"第六章",type:"judge",q:"样本方差 S²=(1/(n−1))·Σ(Xᵢ−X̄)² 是总体方差的无偏估计。",ans:"T"},
+{n:16,ch:"第六章",type:"judge",q:"用矩估计法和最大似然估计法得到的参数估计量一定是相同的。",ans:"F",note:"两种方法结果不一定相同。"},
+{n:17,ch:"第六章",type:"judge",q:"指数分布参数的矩估计和最大似然估计数值结果是相同的。",ans:"T"},
+{n:18,ch:"第六章",type:"judge",q:"指数分布参数的最大似然估计量为 λ̂=1/X̄。",ans:"T"},
+{n:19,ch:"第六章",type:"judge",q:"无偏估计的含义是估计量的数学期望等于被估计的总体参数。",ans:"T"},
+{n:20,ch:"第六章",type:"judge",q:"增大样本容量，可以减小置信区间的宽度，提升估计精度。",ans:"T"},
+{n:21,ch:"第六章",type:"judge",q:"大样本下可利用正态分布近似构造总体参数置信区间。",ans:"T"}
+];
+
+/* ---------------- 状态 ---------------- */
+var STORE = "probTrainer.v1";
+function load() { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch(e) { return {}; } }
+function save() { try { localStorage.setItem(STORE, JSON.stringify(record)); } catch(e) {} }
+var record = load(); // qid -> "right" | "wrong" | "skip"
+var wrongOnce = {};  // qid -> true（曾做错）
+
+var order = [];          // 当前题目顺序（qid 数组）
+var pos = 0;             // 当前指针
+var filters = { ch: "all", type: "all", mode: "all", shuffle: false };
+var answered = null;     // 当前已选/提交标记
+var shuffledOnce = false;
+
+function qidOf(q) { return q.ch + "|" + q.type + "|" + q.n; }
+function normalize(s) {
+  return (s || "").replace(/\s+/g, "").toLowerCase()
+    .replace(/χ\s*\^\s*2/g, "χ2").replace(/x̄/g, "x̄");
+}
+function isNum(s) { return /^[+-]?\d+(\.\d+)?(\/\d+)?$/.test(normalize(s)); }
+function numVal(s) {
+  s = normalize(s);
+  if (s.indexOf("/") > 0) { var p = s.split("/"); return parseFloat(p[0]) / parseFloat(p[1]); }
+  return parseFloat(s);
+}
+function matchAns(q, input) {
+  var inp = normalize(input);
+  for (var i = 0; i < q.ans.length; i++) {
+    var a = normalize(q.ans[i]);
+    if (a === inp) return true;
+    if (isNum(a) && isNum(inp) && Math.abs(numVal(a) - numVal(inp)) < 1e-4) return true;
+  }
+  if (isNum(inp)) {
+    for (var j = 0; j < q.ans.length; j++) {
+      var aa = normalize(q.ans[j]);
+      if (isNum(aa) && Math.abs(numVal(aa) - numVal(inp)) < 1e-4) return true;
+    }
+  }
+  return false;
+}
+
+/* ---------------- 过滤 & 排序 ---------------- */
+function buildOrder() {
+  var list = QUESTIONS.filter(function(q) {
+    if (filters.ch !== "all" && q.ch !== filters.ch) return false;
+    if (filters.type !== "all" && q.type !== filters.type) return false;
+    var st = record[qidOf(q)];
+    if (filters.mode === "todo") { return st === undefined; }
+    if (filters.mode === "wrong") { return wrongOnce[qidOf(q)] === true && st !== "right"; }
+    return true;
+  });
+  if (filters.shuffle) {
+    for (var i = list.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+  }
+  order = list.map(qidOf);
+  pos = 0;
+}
+
+function curQ() {
+  if (!order.length) return null;
+  return QUESTIONS.filter(function(q){ return qidOf(q) === order[pos]; })[0];
+}
+
+/* ---------------- 渲染 ---------------- */
+var $ = function(id){ return document.getElementById(id); };
+
+function badgeClass(t){ return t === "fill" ? "badge fill" : (t === "judge" ? "badge judge" : "badge"); }
+
+function render() {
+  var q = curQ();
+  if (!q) {
+    $("qtext").innerHTML = filters.mode === "wrong" ? "🎉 错题本已清空，全部做对啦！" : "该筛选条件下没有题目。";
+    $("opts").innerHTML = ""; $("fillrow").style.display = "none";
+    $("feedback").style.display = "none"; $("note").style.display = "none";
+    $("badge-ch").textContent = "—"; $("badge-type").textContent = "—";
+    $("q-index").textContent = "";
+    updateStats(); return;
+  }
+  var qid = qidOf(q);
+  answered = null;
+
+  $("badge-ch").textContent = q.ch;
+  $("badge-type").textContent = q.type === "fill" ? "填空题" : (q.type === "judge" ? "判断题" : "选择题");
+  $("q-index").textContent = "第 " + (pos + 1) + " / " + order.length + " 题";
+  $("qtext").innerHTML = q.q + (q.tbl ? "<br>" + makeTable(q.tbl) : "");
+
+  $("feedback").style.display = "none";
+  $("note").style.display = "none";
+
+  var did = record[qid];
+  if (q.type === "choice" || q.type === "judge") {
+    $("fillrow").style.display = "none";
+    var optsArr = q.type === "judge" ? ["T. 正确", "F. 错误"] : q.opts;
+    var html = "";
+    for (var i = 0; i < optsArr.length; i++) {
+      var cls = "opt";
+      if (did === "right" && optsArr[i].charAt(0) === q.ans) cls = "opt right";
+      html += "<button class='" + cls + "' data-i='" + i + "'>" + optsArr[i] + "</button>";
+    }
+    $("opts").innerHTML = html;
+    var btns = $("opts").querySelectorAll(".opt");
+    for (var k = 0; k < btns.length; k++) {
+      btns[k].onclick = (function(i){ return function(){ choicePick(q, i); }; })(k);
+    }
+    if (did === "right" || did === "wrong") { showResult(q, did === "right"); }
+  } else {
+    $("opts").innerHTML = "";
+    $("fillrow").style.display = "flex";
+    $("finput").value = "";
+    if (did === "right" || did === "wrong") {
+      $("finput").value = did === "right" ? q.ans[0] : "";
+      $("finput").disabled = true;
+      $("btn-submit").disabled = true;
+      showResult(q, did === "right");
+    } else {
+      $("finput").disabled = false;
+      $("btn-submit").disabled = false;
+      $("finput").focus();
+    }
+  }
+  updateStats();
+}
+
+function makeTable(rows) {
+  var h = "<table class='mini'><tr>";
+  var first = rows[0];
+  for (var i = 0; i < first.length; i++) h += "<th>" + first[i] + "</th>";
+  h += "</tr>";
+  for (var r = 1; r < rows.length; r++) {
+    h += "<tr>";
+    for (var c = 0; c < rows[r].length; c++) h += "<td>" + rows[r][c] + "</td>";
+    h += "</tr>";
+  }
+  return h + "</table>";
+}
+
+function mark(q, ok) {
+  var qid = qidOf(q);
+  if (ok) { record[qid] = "right"; }
+  else { record[qid] = "wrong"; wrongOnce[qid] = true; }
+  save();
+}
+
+function showResult(q, ok) {
+  var fb = $("feedback");
+  fb.style.display = "block";
+  fb.className = "feedback " + (ok ? "r" : "w");
+  if (q.type === "judge") {
+    fb.innerHTML = ok
+      ? "✔ 判断正确！"
+      : "✘ 判断错误。正确答案：" + (q.ans === "T" ? "✓（正确）" : "×（错误）");
+  } else if (q.type === "choice") {
+    fb.innerHTML = ok
+      ? "✔ 回答正确！正确答案：" + q.ans
+      : "✘ 回答错误。正确答案：" + q.ans + "（" + optText(q, q.ans) + "）";
+  } else {
+    fb.innerHTML = ok
+      ? "✔ 回答正确！"
+      : "✘ 回答错误。正确答案：" + q.ans.filter(function(v,i,a){ return a.indexOf(v) === i; }).join(" 或 ");
+  }
+  $("note").innerHTML = q.note || "";
+  $("note").style.display = q.note ? "block" : "none";
+}
+
+function optText(q, letter) {
+  for (var i = 0; i < q.opts.length; i++) {
+    if (q.opts[i].charAt(0) === letter) return q.opts[i].replace(/^[A-DTF]\.\s*/, "");
+  }
+  return "";
+}
+
+function choicePick(q, i) {
+  if (record[qidOf(q)] === "right" || record[qidOf(q)] === "wrong") return;
+  var optsArr = q.type === "judge" ? ["T. 正确", "F. 错误"] : q.opts;
+  var letter = optsArr[i].charAt(0);
+  var ok = letter === q.ans;
+  var btns = $("opts").querySelectorAll(".opt");
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].disabled = true;
+    btns[k].className = "opt";
+    if (btns[k].textContent.charAt(0) === q.ans) btns[k].className += " right";
+    else if (k === i) btns[k].className += " wrong";
+  }
+  mark(q, ok);
+  showResult(q, ok);
+  renderStatsOnly();
+}
+
+function submitFill() {
+  var q = curQ();
+  if (!q || record[qidOf(q)] === "right" || record[qidOf(q)] === "wrong") return;
+  var v = $("finput").value.trim();
+  if (!v) { $("finput").focus(); return; }
+  var ok = matchAns(q, v);
+  mark(q, ok);
+  showResult(q, ok);
+  $("finput").disabled = true;
+  $("btn-submit").disabled = true;
+  if (ok) $("finput").style.borderColor = "#1e9e5a";
+  else $("finput").style.borderColor = "#d64545";
+  renderStatsOnly();
+}
+
+/* ---------------- 统计 ---------------- */
+function counts() {
+  var done = 0, ok = 0, no = 0;
+  QUESTIONS.forEach(function(q){
+    var st = record[qidOf(q)];
+    if (st === "right") { done++; ok++; }
+    else if (st === "wrong") { done++; no++; }
+  });
+  return { done: done, ok: ok, no: no };
+}
+function updateStats() {
+  var c = counts();
+  $("st-done").textContent = c.done;
+  $("st-ok").textContent = c.ok;
+  $("st-no").textContent = c.no;
+  $("st-rate").textContent = c.done ? Math.round(c.ok / c.done * 100) + "%" : "—";
+  $("progress").textContent = "总进度：" + c.done + " / " + QUESTIONS.length + "（正确 " + c.ok + "，错误 " + c.no + "）";
+  $("total-count").textContent = QUESTIONS.length;
+}
+function renderStatsOnly() { updateStats(); }
+
+/* ---------------- 事件 ---------------- */
+function nextQ(step) {
+  if (!order.length) return;
+  pos = (pos + step + order.length) % order.length;
+  render();
+}
+$("btn-next").onclick = function(){ nextQ(1); };
+$("btn-prev").onclick = function(){ nextQ(-1); };
+$("btn-submit").onclick = submitFill;
+$("finput").addEventListener("keydown", function(e){ if (e.key === "Enter") submitFill(); });
+
+$("sel-ch").onchange = function(){ filters.ch = this.value; buildOrder(); render(); };
+$("sel-type").onchange = function(){ filters.type = this.value; buildOrder(); render(); };
+$("sel-mode").onchange = function(){ filters.mode = this.value; buildOrder(); render(); };
+$("btn-shuffle").onclick = function(){
+  filters.shuffle = !filters.shuffle;
+  buildOrder(); render();
+  this.textContent = filters.shuffle ? "随机顺序 ✔" : "随机顺序";
+};
+$("btn-skip").onclick = function(){
+  var q = curQ(); if (!q) return;
+  record[qidOf(q)] = "skip"; wrongOnce[qidOf(q)] = true; save();
+  nextQ(1);
+};
+$("btn-reset").onclick = function(){
+  if (!confirm("确定清空全部答题记录？（错题本也会清空）")) return;
+  record = {}; wrongOnce = {}; save();
+  buildOrder(); render();
+};
+
+document.addEventListener("keydown", function(e){
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+  if (e.key === "ArrowRight") nextQ(1);
+  else if (e.key === "ArrowLeft") nextQ(-1);
+});
+
+/* ---------------- 启动 ---------------- */
+buildOrder();
+render();
+</script>
+</body>
+</html>
